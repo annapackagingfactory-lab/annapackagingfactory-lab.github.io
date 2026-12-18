@@ -31,9 +31,11 @@
   .bar a { flex:1; text-align:center; text-decoration:none; border-radius:10px; padding:12px 8px; font-size:15px; font-weight:700; }
   .bar .primary { background:var(--accent); color:#fff; }
   .bar .secondary { border:1px solid var(--accent); color:var(--accent); }
-  .zh { display:none; }
-  html[lang="zh"] .en { display:none; }
+  .zh, a.zh, button.zh, .bar a.zh { display:none; }
+  html[lang="zh"] .en, html[lang="zh"] a.en, html[lang="zh"] button.en, html[lang="zh"] .bar a.en { display:none; }
   html[lang="zh"] .zh { display:revert; }
+  html[lang="zh"] a.zh, html[lang="zh"] button.zh, html[lang="zh"] a.cta.zh, html[lang="zh"] a.ghost.zh { display:block; }
+  html[lang="zh"] .bar a.zh { display:block; }
   a { color:var(--accent); }
 </style>
 </head>
