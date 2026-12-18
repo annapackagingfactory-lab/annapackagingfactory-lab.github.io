@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnnaSource — Find a China supplier, and see the real cost</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#5a5854; --line:#e4e1da; --bg:#f6f5f2; --card:#fff; --accent:#1d4a38; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; padding-bottom:76px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:3; }
+  .logo { font-weight:700; }
+  .lang button { border:1px solid var(--line); background:#fff; padding:6px 10px; border-radius:999px; font-size:13px; }
+  .lang button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { max-width:680px; margin:0 auto; padding:18px 14px 24px; }
+  h1 { font-size:28px; line-height:1.22; margin:6px 0 10px; }
+  h2 { font-size:20px; margin:0 0 8px; }
+  .kicker { font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0; font-weight:700; }
+  .lead { color:var(--muted); margin:0 0 14px; }
+  .note { font-size:14px; color:var(--muted); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
+  label { display:block; font-size:13px; margin:10px 0 4px; }
+  input { width:100%; padding:12px; border:1px solid #d5d2cb; border-radius:8px; font-size:16px; }
+  button.cta, a.cta { display:block; width:100%; margin-top:12px; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:14px; font-size:16px; text-align:center; text-decoration:none; }
+  a.ghost { display:block; width:100%; margin-top:8px; border:1px solid var(--accent); color:var(--accent); border-radius:10px; padding:12px; text-align:center; text-decoration:none; font-size:16px; }
+  .tiers { display:grid; gap:10px; }
+  .tier { border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .price { margin-top:8px; font-weight:700; }
+  .price span { display:inline-block; min-width:88px; border-bottom:1px solid #b9b4aa; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; z-index:4; }
+  .bar a { flex:1; text-align:center; text-decoration:none; border-radius:10px; padding:12px 8px; font-size:15px; font-weight:700; }
+  .bar .primary { background:var(--accent); color:#fff; }
+  .bar .secondary { border:1px solid var(--accent); color:var(--accent); }
+  .zh { display:none; }
+  html[lang="zh"] .en { display:none; }
+  html[lang="zh"] .zh { display:revert; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AnnaSource</div>
+  <div class="lang">
+    <button type="button" id="btn-en" class="on" onclick="setLang('en')">EN</button>
+    <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<main>
+  <section>
+    <p class="kicker en">China sourcing agent</p>
+    <p class="kicker zh">中国采购中介</p>
+    <h1 class="en">Before you order from China, know which supplier to trust and what the quote leaves out.</h1>
+    <h1 class="zh">从中国下单前，先看清该信哪家供应商，以及报价里漏了哪些成本。</h1>
+    <p class="lead en">AnnaSource helps overseas buyers screen China suppliers, and asks about the costs that often sit outside the unit price: samples, packing, and shipping.</p>
+    <p class="lead zh">AnnaSource 帮海外买家筛选中国供应商，并问清单价之外常被漏掉的成本：样品、包装和运费。</p>
+    <a class="cta en" href="#inquiry">Send a free inquiry</a>
+    <a class="cta zh" href="#inquiry">免费提交询盘</a>
+    <a class="ghost en" href="mailto:anna@annasource.com?subject=AnnaSource%20inquiry">Email AnnaSource</a>
+    <a class="ghost zh" href="mailto:anna@annasource.com?subject=AnnaSource%20inquiry">发邮件给 AnnaSource</a>
+  </section>
+
+
+  <section id="questions">
+    <h2 class="en">What do you most want to ask first?</h2>
+    <h2 class="zh">你们最想先问的是什么？</h2>
+    <p class="note en">From the quilt videos. Pick the question closest to yours, then send the free inquiry.</p>
+    <p class="note zh">来自被子视频。选一个最接近你的问题，再提交免费询盘。</p>
+    <p class="note en">1. Price: The quote looks cheap. Which cost are you worried will show up later?</p>
+    <p class="note zh">1. 价格：报价看起来便宜，你最怕后面冒出哪笔费用？</p>
+    <p class="note en">2. Quality: Are you worried the bulk order will look different from the sample?</p>
+    <p class="note zh">2. 品质：你担心大货和样品不一样吗？</p>
+    <p class="note en">3. Lead time: What do you want to know first about delivery time?</p>
+    <p class="note zh">3. 交期：交期方面你最想先问什么？</p>
+    <p class="note en">4. MOQ: Is minimum order quantity the first thing you want to ask?</p>
+    <p class="note zh">4. 起订：起订量是你最想先问的吗？</p>
+    <p class="note en">5. Samples: Before you pay for a sample, what do you want to ask first?</p>
+    <p class="note zh">5. 样品：付样品费之前，你最想先问什么？</p>
+    <p class="note en">6. Shipping: What do you want to know first about shipping to your country?</p>
+    <p class="note zh">6. 物流：运到你的国家，你最想先问什么？</p>
+    <p class="note en">7. Risks: Before ordering from China, what do you most want to ask first?</p>
+    <p class="note zh">7. 避坑：从中国下单前，你最想先问的是什么？</p>
+    <a class="cta en" href="#inquiry">Send a free inquiry</a>
+    <a class="cta zh" href="#inquiry">提交免费询盘</a>
+  </section>
+
+  <section id="inquiry">
+    <h2 class="en">Free inquiry</h2>
+    <h2 class="zh">免费询盘</h2>
+    <p class="note en">Tell us what you need. Sending this form opens an email to anna@annasource.com. It does not charge you.</p>
+    <p class="note zh">写下你的需求。提交会打开一封发往 anna@annasource.com 的邮件，不收费。</p>
+    <form onsubmit="return sendInquiry(event)">
+      <label class="en" for="cat">Product</label>
+      <label class="zh" for="cat">品类</label>
+      <input id="cat" required placeholder="Quilts, bedding, or another product">
+      <label class="en" for="qty">Quantity</label>
+      <label class="zh" for="qty">数量</label>
+      <input id="qty" required>
+      <label class="en" for="price">Target price</label>
+      <label class="zh" for="price">目标价</label>
+      <input id="price">
+      <label class="en" for="lead">Lead time</label>
+      <label class="zh" for="lead">交期</label>
+      <input id="lead">
+      <label class="en" for="em">Your email</label>
+      <label class="zh" for="em">你的邮箱</label>
+      <input id="em" type="email" required>
+      <button class="cta en" type="submit">Send free inquiry</button>
+      <button class="cta zh" type="submit">提交免费询盘</button>
+    </form>
+  </section>
+
+  <section>
+    <h2 class="en">Two ways to follow up</h2>
+    <h2 class="zh">两档跟进服务</h2>
+    <p class="note en">Start with the free inquiry. Paid follow-up is optional. Prices are blank until Anna fills them in.</p>
+    <p class="note zh">先用免费询盘。付费跟进是可选的。价格留空，等安娜填写。</p>
+    <div class="tiers">
+      <div class="tier">
+        <strong class="en">Standard follow-up</strong>
+        <strong class="zh">标准跟进</strong>
+        <p class="note en">We shortlist suppliers for your requirement and follow the inquiry with you.</p>
+        <p class="note zh">按你的需求筛选供应商，并跟进这次询盘。</p>
+        <div class="price en">Price: <span>&nbsp;</span></div>
+        <div class="price zh">价格：<span>&nbsp;</span></div>
+      </div>
+      <div class="tier">
+        <strong class="en">Priority matching</strong>
+        <strong class="zh">优先匹配</strong>
+        <p class="note en">For buyers who want supplier matching handled first.</p>
+        <p class="note zh">适合希望优先安排供应商匹配的买家。</p>
+        <div class="price en">Price: <span>&nbsp;</span></div>
+        <div class="price zh">价格：<span>&nbsp;</span></div>
+      </div>
+    </div>
+    <a class="cta en" href="#inquiry">Ask with a free inquiry</a>
+    <a class="cta zh" href="#inquiry">用免费询盘来问</a>
+  </section>
+
+  <section>
+    <h2 class="en">What we check</h2>
+    <h2 class="zh">我们帮你核对什么</h2>
+    <p class="note en">1. Your product, quantity, target price, and lead time.</p>
+    <p class="note zh">1. 你的品类、数量、目标价和交期。</p>
+    <p class="note en">2. Which China suppliers fit that requirement.</p>
+    <p class="note zh">2. 哪些中国供应商符合这个需求。</p>
+    <p class="note en">3. Costs that may not be in the first unit price.</p>
+    <p class="note zh">3. 第一次单价里可能没有写上的成本。</p>
+  </section>
+</main>
+<div class="bar">
+  <a class="primary en" href="#inquiry">Free inquiry</a>
+  <a class="primary zh" href="#inquiry">免费询盘</a>
+  <a class="secondary en" href="mailto:anna@annasource.com?subject=AnnaSource%20inquiry">Email us</a>
+  <a class="secondary zh" href="mailto:anna@annasource.com?subject=AnnaSource%20inquiry">发邮件</a>
+</div>
+<script>
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.getElementById('btn-en').classList.toggle('on', lang==='en');
+  document.getElementById('btn-zh').classList.toggle('on', lang==='zh');
+}
+function sendInquiry(e){
+  e.preventDefault();
+  var inputs = e.target.querySelectorAll('input');
+  var body = [
+    'Product: ' + inputs[0].value,
+    'Quantity: ' + inputs[1].value,
+    'Target price: ' + inputs[2].value,
+    'Lead time: ' + inputs[3].value,
+    'Buyer email: ' + inputs[4].value
+  ].join('\n');
+  location.href = 'mailto:anna@annasource.com?subject=' + encodeURIComponent('AnnaSource inquiry') + '&body=' + encodeURIComponent(body);
+  return false;
+}
+</script>
+</body>
+</html>
